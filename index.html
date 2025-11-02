@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report 3rd Year Fee Payment Issue | JMI CDOE</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(to right, #e3f2fd, #f1f8e9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    .container {
+        background-color: #fff;
+        padding: 35px 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        max-width: 680px;
+        width: 95%;
+        text-align: left;
+        line-height: 1.5;
+    }
+    h1 {
+        color: #0d47a1;
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 1.9rem;
+    }
+    label {
+        display: block;
+        margin: 12px 0 6px;
+        font-weight: 600;
+        color: #222;
+    }
+    input, textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        transition: border 0.3s;
+    }
+    input:focus, textarea:focus {
+        border-color: #1a73e8;
+        outline: none;
+    }
+    textarea { resize: vertical; }
+    button {
+        background-color: #1a73e8;
+        color: #fff;
+        padding: 14px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: background-color 0.3s;
+    }
+    button:hover { background-color: #0d47a1; }
+    .footer {
+        font-size: 13px;
+        color: #555;
+        margin-top: 18px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Report Fee Payment Issue</h1>
+
+    <label for="name">Your Name *</label>
+    <input type="text" id="name" placeholder="e.g. John Doe" required>
+
+    <label for="rollNo">Roll Number *</label>
+    <input type="text" id="rollNo" placeholder="e.g. ABC123" required>
+
+    <label for="enrollmentNo">Enrollment Number *</label>
+    <input type="text" id="enrollmentNo" placeholder="e.g. 12345678" required>
+
+    <label for="extraMessage">Additional Message (optional)</label>
+    <textarea id="extraMessage" rows="3" placeholder="Write any specific detail or comment..."></textarea>
+
+    <button onclick="sendEmail()">Send My Concern</button>
+
+    <div class="footer">
+        This form will open your mail app with a pre-filled message addressed to Dr. Sheikh Moinuddin.<br>
+        Please review before sending.
+    </div>
+</div>
+
+<script>
+function sendEmail() {
+    const name = document.getElementById('name').value.trim();
+    const rollNo = document.getElementById('rollNo').value.trim();
+    const enrollmentNo = document.getElementById('enrollmentNo').value.trim();
+    const extraMessage = document.getElementById('extraMessage').value.trim();
+
+    if (!name || !rollNo || !enrollmentNo) {
+        alert("Please fill all required fields (Name, Roll No, Enrollment No).");
+        return;
+    }
+
+    const subject = "Portal Showing 'Last Date Over' Error – 3rd Year Fee Submission";
+
+    const body = 
+`Respected Dr. Sheikh Moinuddin Sir,
+
+My name is ${name}, Roll No: ${rollNo}, Enrollment No: ${enrollmentNo}.
+I am a student of B.A (3rd Year) ODL, 2023 batch.
+
+While trying to pay my 3rd year fee on the online portal, I am repeatedly seeing the message:
+"Last date of fee submission is over."
+Initially, the last date mentioned was 25 October 2025. After your kind announcement regarding the extension of the deadline, this error message still appears, and payment cannot be completed.
+
+I humbly request your kind attention to this technical issue. Kindly ensure that the portal is updated with the extended fee submission date so that students like me can complete the payment process smoothly without missing the opportunity.
+
+${extraMessage ? "Additional Message: " + extraMessage + "\n\n" : ""}
+Thank you very much for your time and support.
+
+Sincerely,
+${name}`;
+
+    const mailto = `mailto:c.smoinuddin@jmi.ac.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailto.replace(/%20/g, ' ');
+}
+</script>
+
+</body>
+</html>
